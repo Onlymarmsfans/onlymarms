@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Override wallet adapter button to match clean OnlyFans cyan pill */
+.wallet-adapter-button-trigger {
+  background-color: #00aff0 !important;
+  border-radius: 9999px !important;
+  font-family: var(--font-inter) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  height: 38px !important;
+  padding: 0 18px !important;
+  transition: background-color 150ms ease !important;
+}
+
+.wallet-adapter-button-trigger:hover {
+  background-color: #0095d9 !important;
+}

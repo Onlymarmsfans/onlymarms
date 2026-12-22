@@ -1,0 +1,29 @@
+{
+  "name": "onlymarms-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "100% on-chain, 0%-fee, self-moderating patronage platform for wildlife & science NGOs on Solana",
+  "scripts": {
+    "test:rust": "cargo test --offline",
+    "test:anchor": "anchor test",
+    "seed:devnet": "ts-node scripts/seed.ts",
+    "sync:charities": "node scripts/sync-donate-gg.mjs",
+    "dev": "pnpm --dir app dev",
+    "build:app": "pnpm --dir app build"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@solana/spl-token": "^0.4.13",
+    "@solana/web3.js": "^1.98.2"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.0",
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "ts-mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}

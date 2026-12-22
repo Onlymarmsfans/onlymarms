@@ -1,0 +1,35 @@
+name: Sync Donate.gg Charity Coins
+
+on:
+  schedule:
+    # Refresh live Pump.fun Charity Coins & verified nonprofits every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync Donate.gg snapshot
+        run: node scripts/sync-donate-gg.mjs
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if ! git diff --quiet app/src/lib/donateGgSnapshot.json; then
+            git config user.name "onlymarms-bot"
+            git config user.email "bot@onlymarms.fans"
+            git add app/src/lib/donateGgSnapshot.json
+            git commit -m "chore: refresh Donate.gg charity coins snapshot"
+            git push
+          else
+            echo "No changes in Donate.gg snapshot."
+          fi

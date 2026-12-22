@@ -1,0 +1,1832 @@
+{
+  "address": "71LrA6BKzFXZFLXScMT6c6BunmEKdVFLdwxWW84D29fi",
+  "metadata": {
+    "name": "onlymarms",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "100% on-chain, 0%-fee, self-moderating OnlyFans-style patronage platform for wildlife & science NGOs on Solana"
+  },
+  "instructions": [
+    {
+      "name": "close_unfinalized_media",
+      "docs": [
+        "Close an abandoned, unfinalized MediaAccount and refund rent to the uploader."
+      ],
+      "discriminator": [
+        55,
+        158,
+        116,
+        202,
+        111,
+        41,
+        181,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "uploader",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "media"
+          ]
+        },
+        {
+          "name": "media",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  101,
+                  100,
+                  105,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uploader"
+              },
+              {
+                "kind": "account",
+                "path": "media.media_id",
+                "account": "MediaAccount"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_post",
+      "docs": [
+        "Publish an OnlyMarms post referencing a finalized on-chain MediaAccount.",
+        "`unlock_goal_lamports == 0` means free; `> 0` creates a community milestone unlock."
+      ],
+      "discriminator": [
+        123,
+        92,
+        184,
+        29,
+        231,
+        24,
+        15,
+        202
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "ngo"
+          ]
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "media"
+        },
+        {
+          "name": "post",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              },
+              {
+                "kind": "account",
+                "path": "ngo.post_count",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "teaser_title",
+          "type": "string"
+        },
+        {
+          "name": "caption",
+          "type": "string"
+        },
+        {
+          "name": "unlock_goal_lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "donate_sol",
+      "docs": [
+        "Donate native SOL directly (100%, 0% fee) to an NGO's payout wallet.",
+        "Optionally credits a specific post's community milestone unlock bar."
+      ],
+      "discriminator": [
+        168,
+        195,
+        198,
+        161,
+        226,
+        163,
+        222,
+        113
+      ],
+      "accounts": [
+        {
+          "name": "donor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ngo_payout_wallet",
+          "writable": true
+        },
+        {
+          "name": "post",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  111,
+                  110,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              },
+              {
+                "kind": "account",
+                "path": "ngo.donation_count",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "donate_spl",
+      "docs": [
+        "Donate USDC or $ONLYMARMS directly (100%, 0% fee) to an NGO's payout ATA."
+      ],
+      "discriminator": [
+        50,
+        134,
+        62,
+        209,
+        49,
+        165,
+        28,
+        160
+      ],
+      "accounts": [
+        {
+          "name": "donor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "donor_token_account",
+          "writable": true
+        },
+        {
+          "name": "ngo_token_account",
+          "writable": true
+        },
+        {
+          "name": "post",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  111,
+                  110,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              },
+              {
+                "kind": "account",
+                "path": "ngo.donation_count",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "finalize_media",
+      "docs": [
+        "Lock a completed MediaAccount so its bytes become immutable on-chain."
+      ],
+      "discriminator": [
+        25,
+        247,
+        73,
+        206,
+        209,
+        153,
+        209,
+        189
+      ],
+      "accounts": [
+        {
+          "name": "uploader",
+          "signer": true,
+          "relations": [
+            "media"
+          ]
+        },
+        {
+          "name": "media",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  101,
+                  100,
+                  105,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uploader"
+              },
+              {
+                "kind": "account",
+                "path": "media.media_id",
+                "account": "MediaAccount"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "flag_post",
+      "docs": [
+        "Stake $ONLYMARMS to Flag (quarantine/blur) a spam or NSFW post."
+      ],
+      "discriminator": [
+        70,
+        243,
+        9,
+        41,
+        44,
+        119,
+        78,
+        134
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "post",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "post.ngo_id",
+                "account": "PostAccount"
+              },
+              {
+                "kind": "account",
+                "path": "post.post_index",
+                "account": "PostAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "onlymarms_mint"
+        },
+        {
+          "name": "staker_token_account",
+          "writable": true
+        },
+        {
+          "name": "stake",
+          "writable": true
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "stake"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_media",
+      "docs": [
+        "Start a chunked on-chain media upload (WebP / PNG / SVG up to 100 KB).",
+        "Uploader pays Solana rent directly; no off-chain storage or servers."
+      ],
+      "discriminator": [
+        100,
+        18,
+        184,
+        128,
+        113,
+        41,
+        90,
+        172
+      ],
+      "accounts": [
+        {
+          "name": "uploader",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "media",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  101,
+                  100,
+                  105,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uploader"
+              },
+              {
+                "kind": "arg",
+                "path": "media_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "media_id",
+          "type": "u64"
+        },
+        {
+          "name": "mime_type",
+          "type": "string"
+        },
+        {
+          "name": "total_size",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "initialize_platform",
+      "docs": [
+        "One-time permissionless initialization. Sets global protocol parameters",
+        "and seeds NGO #0 (Marmot Research Project / M.A.D. Lab) as genesis.",
+        "No admin moderation key is stored — the platform is ownerless after init."
+      ],
+      "discriminator": [
+        119,
+        201,
+        101,
+        45,
+        75,
+        122,
+        89,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "onlymarms_mint"
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "genesis_ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "min_vouch_stake",
+          "type": "u64"
+        },
+        {
+          "name": "cooldown_secs",
+          "type": "i64"
+        },
+        {
+          "name": "genesis_authority",
+          "type": "pubkey"
+        },
+        {
+          "name": "genesis_payout_wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "genesis_name",
+          "type": "string"
+        },
+        {
+          "name": "genesis_tagline",
+          "type": "string"
+        },
+        {
+          "name": "genesis_bio",
+          "type": "string"
+        },
+        {
+          "name": "genesis_website_url",
+          "type": "string"
+        },
+        {
+          "name": "genesis_x_handle",
+          "type": "string"
+        },
+        {
+          "name": "genesis_proof_url",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "register_ngo",
+      "docs": [
+        "Permissionlessly register a new NGO. Starts in the Community Queue until",
+        "$ONLYMARMS holders verify its social/domain proof and Vouch for it."
+      ],
+      "discriminator": [
+        5,
+        168,
+        204,
+        75,
+        108,
+        93,
+        89,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "config.ngo_count",
+                "account": "PlatformConfig"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "payout_wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "tagline",
+          "type": "string"
+        },
+        {
+          "name": "bio",
+          "type": "string"
+        },
+        {
+          "name": "website_url",
+          "type": "string"
+        },
+        {
+          "name": "x_handle",
+          "type": "string"
+        },
+        {
+          "name": "proof_url",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "stake_ngo_moderation",
+      "docs": [
+        "Stake $ONLYMARMS to Vouch (direction=0) or Flag (direction=1) an NGO.",
+        "Self-custodial curation: tokens remain withdrawable after cooldown_secs."
+      ],
+      "discriminator": [
+        174,
+        117,
+        85,
+        211,
+        89,
+        73,
+        117,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "onlymarms_mint"
+        },
+        {
+          "name": "staker_token_account",
+          "writable": true
+        },
+        {
+          "name": "stake",
+          "writable": true
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "stake"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "direction",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "unflag_post",
+      "docs": [
+        "Withdraw $ONLYMARMS flag stake on a post after cooldown expires."
+      ],
+      "discriminator": [
+        40,
+        118,
+        76,
+        9,
+        171,
+        230,
+        222,
+        242
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "stake"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "post",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "post.ngo_id",
+                "account": "PostAccount"
+              },
+              {
+                "kind": "account",
+                "path": "post.post_index",
+                "account": "PostAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "staker_token_account",
+          "writable": true
+        },
+        {
+          "name": "stake",
+          "writable": true
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "stake"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "unstake_ngo_moderation",
+      "docs": [
+        "Withdraw $ONLYMARMS moderation stake on an NGO after cooldown expires."
+      ],
+      "discriminator": [
+        20,
+        154,
+        248,
+        41,
+        92,
+        241,
+        178,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "stake"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        },
+        {
+          "name": "staker_token_account",
+          "writable": true
+        },
+        {
+          "name": "stake",
+          "writable": true
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "stake"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_ngo",
+      "docs": [
+        "Update an NGO's metadata, proof URL, payout wallet, or on-chain avatar."
+      ],
+      "discriminator": [
+        44,
+        78,
+        203,
+        156,
+        136,
+        206,
+        125,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "ngo"
+          ]
+        },
+        {
+          "name": "ngo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ngo.ngo_id",
+                "account": "NgoProfile"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "payout_wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "tagline",
+          "type": "string"
+        },
+        {
+          "name": "bio",
+          "type": "string"
+        },
+        {
+          "name": "website_url",
+          "type": "string"
+        },
+        {
+          "name": "x_handle",
+          "type": "string"
+        },
+        {
+          "name": "proof_url",
+          "type": "string"
+        },
+        {
+          "name": "avatar_media",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "write_media_chunk",
+      "docs": [
+        "Append a chunk (~800–900 bytes per tx) to an unfinalized MediaAccount,",
+        "dynamically reallocating account space and topping up rent."
+      ],
+      "discriminator": [
+        129,
+        246,
+        172,
+        213,
+        54,
+        62,
+        191,
+        226
+      ],
+      "accounts": [
+        {
+          "name": "uploader",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "media"
+          ]
+        },
+        {
+          "name": "media",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  101,
+                  100,
+                  105,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uploader"
+              },
+              {
+                "kind": "account",
+                "path": "media.media_id",
+                "account": "MediaAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "chunk",
+          "type": "bytes"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "DonationReceipt",
+      "discriminator": [
+        212,
+        246,
+        233,
+        144,
+        156,
+        112,
+        113,
+        14
+      ]
+    },
+    {
+      "name": "MediaAccount",
+      "discriminator": [
+        184,
+        105,
+        182,
+        106,
+        137,
+        139,
+        170,
+        36
+      ]
+    },
+    {
+      "name": "ModerationStake",
+      "discriminator": [
+        62,
+        218,
+        150,
+        192,
+        239,
+        221,
+        147,
+        162
+      ]
+    },
+    {
+      "name": "NgoProfile",
+      "discriminator": [
+        187,
+        198,
+        98,
+        90,
+        205,
+        215,
+        214,
+        62
+      ]
+    },
+    {
+      "name": "PlatformConfig",
+      "discriminator": [
+        160,
+        78,
+        128,
+        0,
+        248,
+        83,
+        230,
+        160
+      ]
+    },
+    {
+      "name": "PostAccount",
+      "discriminator": [
+        85,
+        236,
+        139,
+        84,
+        240,
+        243,
+        196,
+        23
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "StringTooLong",
+      "msg": "String field exceeds maximum allowed length"
+    },
+    {
+      "code": 6001,
+      "name": "EmptyField",
+      "msg": "String field cannot be empty"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidMediaSize",
+      "msg": "Media size must be between 1 byte and 100 KB"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidMediaChunk",
+      "msg": "Media chunk is empty or exceeds declared total size"
+    },
+    {
+      "code": 6004,
+      "name": "MediaAlreadyFinalized",
+      "msg": "Media account is already finalized"
+    },
+    {
+      "code": 6005,
+      "name": "MediaNotFinalized",
+      "msg": "Media account must be finalized before attaching to a post or NGO"
+    },
+    {
+      "code": 6006,
+      "name": "MediaIncomplete",
+      "msg": "Media upload is incomplete; bytes_written does not match total_size"
+    },
+    {
+      "code": 6007,
+      "name": "UnauthorizedNgoAuthority",
+      "msg": "Only the NGO authority can perform this action"
+    },
+    {
+      "code": 6008,
+      "name": "UnauthorizedUploader",
+      "msg": "Only the media uploader can modify or close this media account"
+    },
+    {
+      "code": 6009,
+      "name": "ZeroAmount",
+      "msg": "Donation amount must be greater than zero"
+    },
+    {
+      "code": 6010,
+      "name": "UnsupportedMint",
+      "msg": "Unsupported SPL token mint; only USDC or $ONLYMARMS are accepted"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidRecipientWallet",
+      "msg": "Recipient token account must belong to the NGO payout wallet"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidModerationDirection",
+      "msg": "Invalid moderation direction (must be 0 = Vouch or 1 = Flag)"
+    },
+    {
+      "code": 6013,
+      "name": "PostOnlySupportsFlag",
+      "msg": "Posts only support Flag (direction = 1) moderation stakes"
+    },
+    {
+      "code": 6014,
+      "name": "StakeDirectionMismatch",
+      "msg": "Cannot change direction on an existing stake; unstake first"
+    },
+    {
+      "code": 6015,
+      "name": "StakeCooldownActive",
+      "msg": "Moderation stake is still in its 24-hour cooldown window"
+    },
+    {
+      "code": 6016,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6017,
+      "name": "PostNgoMismatch",
+      "msg": "Post does not belong to the specified NGO"
+    }
+  ],
+  "types": [
+    {
+      "name": "DonationReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "donor",
+            "type": "pubkey"
+          },
+          {
+            "name": "ngo_id",
+            "type": "u64"
+          },
+          {
+            "name": "donation_index",
+            "type": "u64"
+          },
+          {
+            "name": "has_post",
+            "type": "bool"
+          },
+          {
+            "name": "post_index",
+            "type": "u64"
+          },
+          {
+            "name": "token_kind",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "message",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MediaAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uploader",
+            "type": "pubkey"
+          },
+          {
+            "name": "media_id",
+            "type": "u64"
+          },
+          {
+            "name": "mime_type",
+            "type": "string"
+          },
+          {
+            "name": "total_size",
+            "type": "u32"
+          },
+          {
+            "name": "bytes_written",
+            "type": "u32"
+          },
+          {
+            "name": "finalized",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "data",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ModerationStake",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "staker",
+            "type": "pubkey"
+          },
+          {
+            "name": "target_kind",
+            "type": "u8"
+          },
+          {
+            "name": "target_pubkey",
+            "type": "pubkey"
+          },
+          {
+            "name": "direction",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "unlock_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NgoProfile",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ngo_id",
+            "type": "u64"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "tagline",
+            "type": "string"
+          },
+          {
+            "name": "bio",
+            "type": "string"
+          },
+          {
+            "name": "website_url",
+            "type": "string"
+          },
+          {
+            "name": "x_handle",
+            "type": "string"
+          },
+          {
+            "name": "proof_url",
+            "type": "string"
+          },
+          {
+            "name": "avatar_media",
+            "type": "pubkey"
+          },
+          {
+            "name": "vouch_stake",
+            "type": "u64"
+          },
+          {
+            "name": "flag_stake",
+            "type": "u64"
+          },
+          {
+            "name": "total_sol_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "total_usdc_units",
+            "type": "u64"
+          },
+          {
+            "name": "total_onlymarms_units",
+            "type": "u64"
+          },
+          {
+            "name": "post_count",
+            "type": "u64"
+          },
+          {
+            "name": "donation_count",
+            "type": "u64"
+          },
+          {
+            "name": "is_genesis",
+            "type": "bool"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlatformConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "onlymarms_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "min_vouch_stake",
+            "type": "u64"
+          },
+          {
+            "name": "cooldown_secs",
+            "type": "i64"
+          },
+          {
+            "name": "ngo_count",
+            "type": "u64"
+          },
+          {
+            "name": "total_donations_count",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PostAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ngo_id",
+            "type": "u64"
+          },
+          {
+            "name": "post_index",
+            "type": "u64"
+          },
+          {
+            "name": "media_pubkey",
+            "type": "pubkey"
+          },
+          {
+            "name": "teaser_title",
+            "type": "string"
+          },
+          {
+            "name": "caption",
+            "type": "string"
+          },
+          {
+            "name": "unlock_goal_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "raised_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "raised_usdc_units",
+            "type": "u64"
+          },
+          {
+            "name": "raised_onlymarms_units",
+            "type": "u64"
+          },
+          {
+            "name": "flag_stake",
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
