@@ -218,14 +218,11 @@ export default function HomePage() {
             <div className="bg-white border border-marm-border rounded-2xl p-5 space-y-3">
               <div>
                 <h1 className="text-lg font-bold text-marm-ink mb-1">
-                  OnlyFans for wildlife &amp; charity causes.
+                  The marmots saved themselves. Now they’re saving everyone else.
                 </h1>
                 <p className="text-sm text-marm-slate leading-relaxed">
                   Born from <strong className="text-marm-ink">$ONLYMARMS</strong>.
-                  Support verified wildlife labs &amp; Pump.fun Charity Coins —{" "}
-                  <strong className="text-marm-ink">
-                    100% goes straight to the cause.
-                  </strong>
+                  100% of every tip goes straight to the cause — 0% cut.
                 </p>
               </div>
 

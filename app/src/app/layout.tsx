@@ -7,13 +7,13 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "OnlyMarms — Support Wildlife & Charity Causes (0% Fee)",
+  title: "OnlyMarms — The marmots saved themselves. Now they’re saving everyone else.",
   description:
-    "OnlyFans for wildlife & science NGOs. Unlock field photos and support Marmot Research & verified Pump.fun Charity Coins — 100% goes straight to the cause.",
+    "The marmots saved themselves. Now they’re saving everyone else. Support Marmot Research & verified causes directly — 0% platform fee.",
   openGraph: {
-    title: "OnlyMarms — OnlyFans for Wildlife & Science NGOs",
+    title: "OnlyMarms",
     description:
-      "Born from $ONLYMARMS. Support Marmot Research & verified Pump.fun Charity Coins directly — 0% platform cut.",
+      "The marmots saved themselves. Now they’re saving everyone else.",
     url: SITE_URL,
     siteName: "OnlyMarms",
     images: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         url: "/images/marmot-sunbathe.jpg",
         width: 1200,
         height: 900,
-        alt: "Yellow-bellied marmot sunbathing on an alpine rock — OnlyMarms",
+        alt: "OnlyMarms — The marmots saved themselves. Now they’re saving everyone else.",
       },
     ],
     type: "website",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@onlymarmsfans",
     creator: "@onlymarmsfans",
-    title: "OnlyMarms — OnlyFans for Wildlife & Science NGOs",
+    title: "OnlyMarms",
     description:
-      "Support Marmot Research ($ONLYMARMS) & verified Pump.fun Charity Coins directly. 0% platform fee.",
+      "The marmots saved themselves. Now they’re saving everyone else.",
     images: ["/images/marmot-sunbathe.jpg"],
   },
 };
