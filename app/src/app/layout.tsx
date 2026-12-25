@@ -3,7 +3,7 @@ import { WalletContextProvider } from "@/components/WalletContextProvider";
 import "./globals.css";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://onlymarms.fans";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://onlymarms.org";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

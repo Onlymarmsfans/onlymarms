@@ -40,7 +40,7 @@ jobs:
 
       - name: Build static Next.js export
         env:
-          NEXT_PUBLIC_SITE_URL: "https://onlymarms.fans"
+          NEXT_PUBLIC_SITE_URL: "https://onlymarms.org"
           NEXT_PUBLIC_RPC_URL: ${{ secrets.NEXT_PUBLIC_RPC_URL || 'https://api.mainnet-beta.solana.com' }}
           NEXT_PUBLIC_CLUSTER_LABEL: "Mainnet-Beta"
           NEXT_PUBLIC_PROGRAM_ID: ${{ vars.NEXT_PUBLIC_PROGRAM_ID || '71LrA6BKzFXZFLXScMT6c6BunmEKdVFLdwxWW84D29fi' }}
