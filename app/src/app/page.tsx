@@ -49,7 +49,9 @@ export default function HomePage() {
 
   const ngoById = new Map(data.ngos.map((n) => [n.ngoId, n]));
   const genesisNgo = data.ngos.find((n) => n.isGenesis) || data.ngos[0];
-  const visiblePosts = data.posts.filter((p) => !p.isQuarantined);
+  const visiblePosts = data.posts.filter(
+    (p) => ngoById.get(p.ngoId)?.tier === "verified" && !p.isQuarantined
+  );
   const caString = ONLYMARMS_MINT.toBase58();
 
   const handleCopyCa = () => {
